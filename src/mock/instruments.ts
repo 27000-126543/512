@@ -1,0 +1,192 @@
+import type { Instrument } from '../types';
+
+export const mockInstruments: Instrument[] = [
+  {
+    "id": "i001",
+    "name": "紫外分光光度计",
+    "model": "UV-2600i",
+    "location": "A栋301光谱分析室",
+    "rate": 80,
+    "admin": "李明华",
+    "adminId": "u002",
+    "status": "available",
+    "category": "spectroscopy",
+    "specifications": "波长范围: 185-900nm; 光谱带宽: 0.1-5nm; 杂散光: <0.01%",
+    "image": "/instruments/uv2600i.jpg",
+    "createdAt": "2022-03-15T08:00:00.000Z",
+    "description": "适用于紫外-可见光区域的吸收光谱测定，可用于定量分析和定性鉴定。"
+  },
+  {
+    "id": "i002",
+    "name": "荧光光谱仪",
+    "model": "RF-6000",
+    "location": "A栋302光谱分析室",
+    "rate": 120,
+    "admin": "李明华",
+    "adminId": "u002",
+    "status": "in_use",
+    "category": "spectroscopy",
+    "specifications": "激发波长: 200-750nm; 发射波长: 200-900nm; 灵敏度: S/N≥500",
+    "image": "/instruments/rf6000.jpg",
+    "createdAt": "2022-05-20T08:00:00.000Z",
+    "description": "高灵敏度荧光分光光度计，适用于荧光物质的定性和定量分析。"
+  },
+  {
+    "id": "i003",
+    "name": "扫描电子显微镜",
+    "model": "SU8010",
+    "location": "B栋201显微成像室",
+    "rate": 350,
+    "admin": "刘建国",
+    "adminId": "u006",
+    "status": "available",
+    "category": "microscopy",
+    "specifications": "分辨率: 1.0nm(15kV); 放大倍数: 20-800,000x; 加速电压: 0.1-30kV",
+    "image": "/instruments/su8010.jpg",
+    "createdAt": "2021-11-10T08:00:00.000Z",
+    "description": "冷场发射扫描电子显微镜，适用于各种材料表面形貌观察和微区成分分析。"
+  },
+  {
+    "id": "i004",
+    "name": "原子力显微镜",
+    "model": "Dimension Icon",
+    "location": "B栋202显微成像室",
+    "rate": 280,
+    "admin": "刘建国",
+    "adminId": "u006",
+    "status": "maintenance",
+    "category": "microscopy",
+    "specifications": "扫描范围: 90μm; 噪声水平: <0.3Å; 分辨率: 亚纳米级",
+    "image": "/instruments/afm-icon.jpg",
+    "createdAt": "2022-08-05T08:00:00.000Z",
+    "description": "高端原子力显微镜，支持接触、轻敲等多种扫描模式。"
+  },
+  {
+    "id": "i005",
+    "name": "液质联用仪",
+    "model": "LCMS-8060NX",
+    "location": "C栋105质谱分析室",
+    "rate": 450,
+    "admin": "李明华",
+    "adminId": "u002",
+    "status": "available",
+    "category": "mass_spectrometry",
+    "specifications": "质量范围: m/z 10-2,000; 扫描速度: 30,000u/s; 灵敏度: S/N≥10,000",
+    "image": "/instruments/lcms8060.jpg",
+    "createdAt": "2023-02-18T08:00:00.000Z",
+    "description": "三重四极杆液质联用系统，适用于痕量组分的定性和定量分析。"
+  },
+  {
+    "id": "i006",
+    "name": "气质联用仪",
+    "model": "GCMS-QP2020 NX",
+    "location": "C栋106质谱分析室",
+    "rate": 380,
+    "admin": "李明华",
+    "adminId": "u002",
+    "status": "available",
+    "category": "mass_spectrometry",
+    "specifications": "质量范围: m/z 1.5-1,090; 扫描速度: 20,000u/s; 检测限: pg级",
+    "image": "/instruments/gcms2020.jpg",
+    "createdAt": "2023-04-22T08:00:00.000Z",
+    "description": "单四极杆气质联用仪，适用于挥发性及半挥发性有机物的分析。"
+  },
+  {
+    "id": "i007",
+    "name": "差示扫描量热仪",
+    "model": "DSC 250",
+    "location": "D栋401热分析室",
+    "rate": 150,
+    "admin": "刘建国",
+    "adminId": "u006",
+    "status": "in_use",
+    "category": "thermal_analysis",
+    "specifications": "温度范围: -90~725°C; 升温速率: 0.1-100°C/min; 灵敏度: 0.1μW",
+    "image": "/instruments/dsc250.jpg",
+    "createdAt": "2022-06-30T08:00:00.000Z",
+    "description": "高灵敏度差示扫描量热仪，可用于材料热转变温度和热焓的测定。"
+  },
+  {
+    "id": "i008",
+    "name": "热重分析仪",
+    "model": "TGA 550",
+    "location": "D栋402热分析室",
+    "rate": 130,
+    "admin": "刘建国",
+    "adminId": "u006",
+    "status": "available",
+    "category": "thermal_analysis",
+    "specifications": "温度范围: 室温~1200°C; 升温速率: 0.1-100°C/min; 天平精度: 0.1μg",
+    "image": "/instruments/tga550.jpg",
+    "createdAt": "2022-09-12T08:00:00.000Z",
+    "description": "高性能热重分析仪，用于材料热稳定性和组成分析。"
+  },
+  {
+    "id": "i009",
+    "name": "高效液相色谱仪",
+    "model": "LC-2030C 3D",
+    "location": "E栋201色谱分析室",
+    "rate": 100,
+    "admin": "刘建国",
+    "adminId": "u006",
+    "status": "available",
+    "category": "chromatography",
+    "specifications": "流量范围: 0.001-10mL/min; 压力范围: 0.1-44MPa; 波长范围: 190-800nm",
+    "image": "/instruments/lc2030.jpg",
+    "createdAt": "2022-01-20T08:00:00.000Z",
+    "description": "一体化高效液相色谱系统，配备PDA检测器，适用于多组分分离分析。"
+  },
+  {
+    "id": "i010",
+    "name": "气相色谱仪",
+    "model": "GC-2030",
+    "location": "E栋202色谱分析室",
+    "rate": 90,
+    "admin": "刘建国",
+    "adminId": "u006",
+    "status": "offline",
+    "category": "chromatography",
+    "specifications": "柱温箱温度: 室温~450°C; 升温速率: 0.1-250°C/min; FID检测限: ≤3pgC/s",
+    "image": "/instruments/gc2030.jpg",
+    "createdAt": "2022-04-15T08:00:00.000Z",
+    "description": "高性能气相色谱仪，配备FID检测器，适用于有机物分离与检测。"
+  },
+  {
+    "id": "i011",
+    "name": "万能试验机",
+    "model": "AGS-X 50kN",
+    "location": "F栋101力学测试室",
+    "rate": 60,
+    "admin": "刘建国",
+    "adminId": "u006",
+    "status": "available",
+    "category": "mechanical",
+    "specifications": "最大载荷: 50kN; 速度范围: 0.001-1000mm/min; 位移分辨率: 0.015μm",
+    "image": "/instruments/agsx.jpg",
+    "createdAt": "2021-09-08T08:00:00.000Z",
+    "description": "电子万能试验机，适用于金属和非金属材料的拉伸、压缩及弯曲测试。"
+  },
+  {
+    "id": "i012",
+    "name": "纳米压痕仪",
+    "model": "G200",
+    "location": "F栋102力学测试室",
+    "rate": 250,
+    "admin": "刘建国",
+    "adminId": "u006",
+    "status": "available",
+    "category": "mechanical",
+    "specifications": "最大载荷: 500mN; 位移分辨率: 0.01nm; 热漂移: <0.05nm/s",
+    "image": "/instruments/g200.jpg",
+    "createdAt": "2023-01-05T08:00:00.000Z",
+    "description": "纳米力学测试系统，可测量材料纳米级硬度和弹性模量。"
+  }
+];
+
+export const getInstrumentById = (id: string): Instrument | undefined => {
+  return mockInstruments.find(i => i.id === id);
+};
+
+export const getInstrumentsByCategory = (category: string): Instrument[] => {
+  return mockInstruments.filter(i => i.category === category);
+};

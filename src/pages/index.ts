@@ -1,0 +1,5 @@
+export { default as Home } from './Home'
+export { default as Prediction } from './Prediction'
+export { default as Reports } from './Reports'
+export { default as ReportDetail } from './ReportDetail'
+export { default as Permissions } from './Permissions'
