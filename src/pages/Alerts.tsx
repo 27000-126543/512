@@ -215,7 +215,6 @@ export default function Alerts() {
         avatar: user.avatar,
       } : undefined}
       onLogout={handleLogout}
-      notificationCount={getPendingCount()}
     >
       <div className="space-y-6">
         <div>

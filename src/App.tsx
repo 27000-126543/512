@@ -1,26 +1,25 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useMemo } from 'react';
 import { useAuthStore } from '@/store/useAuthStore';
-import { ROLE_LABELS, ROLE_PERMISSIONS } from '@/types/user';
+import { ROLE_LABELS } from '@/types/user';
 import type { UserRole } from '@/types/user';
 import { Layout } from '@/components/layout/Layout';
 import type { NavItem } from '@/components/layout/Sidebar';
 import Login from '@/pages/Login';
-import Dashboard from '@/pages/Dashboard';
-import Monitor from '@/pages/Monitor';
-import Alerts from '@/pages/Alerts';
-import Prediction from '@/pages/Prediction';
-import Reports from '@/pages/Reports';
-import ReportDetail from '@/pages/ReportDetail';
-import Permissions from '@/pages/Permissions';
+import Workspace from '@/pages/Workspace';
+import NewReservation from '@/pages/NewReservation';
+import Reservations from '@/pages/Reservations';
+import Instruments from '@/pages/Instruments';
+import Notifications from '@/pages/Notifications';
+import Statistics from '@/pages/Statistics';
 import Forbidden403 from '@/pages/Forbidden403';
 import {
   LayoutDashboard,
-  Activity,
-  AlertTriangle,
-  LineChart,
-  FileText,
-  Shield,
+  CalendarPlus,
+  CalendarCheck,
+  Microscope,
+  Bell,
+  BarChart3,
 } from 'lucide-react';
 
 interface ProtectedRouteProps {
@@ -49,51 +48,20 @@ function ProtectedRoute({ children, requiredRole, requiredPermission }: Protecte
 }
 
 function AppLayout() {
-  const { user, logout, hasPermission } = useAuthStore();
+  const { user, logout } = useAuthStore();
   const navigate = useNavigate();
 
   const navItems = useMemo<NavItem[]>(() => {
     const allItems: NavItem[] = [
-      {
-        key: 'dashboard',
-        label: '核心看板',
-        icon: <LayoutDashboard className="h-5 w-5" />,
-        path: '/dashboard',
-      },
-      {
-        key: 'monitor',
-        label: '实时监控',
-        icon: <Activity className="h-5 w-5" />,
-        path: '/monitor',
-      },
-      {
-        key: 'alerts',
-        label: '预警管理',
-        icon: <AlertTriangle className="h-5 w-5" />,
-        path: '/alerts',
-      },
-      {
-        key: 'prediction',
-        label: '发电预测',
-        icon: <LineChart className="h-5 w-5" />,
-        path: '/prediction',
-      },
-      {
-        key: 'reports',
-        label: '运维报告',
-        icon: <FileText className="h-5 w-5" />,
-        path: '/reports',
-      },
-      {
-        key: 'permissions',
-        label: '权限管理',
-        icon: <Shield className="h-5 w-5" />,
-        path: '/permissions',
-      },
+      { key: 'workspace', label: '\u5de5\u4f5c\u53f0', icon: <LayoutDashboard className="h-5 w-5" />, path: '/workspace' },
+      { key: 'reservation-new', label: '\u65b0\u5efa\u9884\u7ea6', icon: <CalendarPlus className="h-5 w-5" />, path: '/reservation/new' },
+      { key: 'reservations', label: '\u6211\u7684\u9884\u7ea6', icon: <CalendarCheck className="h-5 w-5" />, path: '/reservations' },
+      { key: 'instruments', label: '\u4eea\u5668\u8bbe\u5907', icon: <Microscope className="h-5 w-5" />, path: '/instruments' },
+      { key: 'notifications', label: '\u6d88\u606f\u901a\u77e5', icon: <Bell className="h-5 w-5" />, path: '/notifications' },
+      { key: 'statistics', label: '\u7edf\u8ba1\u5206\u6790', icon: <BarChart3 className="h-5 w-5" />, path: '/statistics' },
     ];
-
-    return allItems.filter((item) => hasPermission(item.key));
-  }, [hasPermission]);
+    return allItems;
+  }, []);
 
   const handleLogout = () => {
     logout();
@@ -108,68 +76,17 @@ function AppLayout() {
         avatar: user.avatar,
       } : undefined}
       onLogout={handleLogout}
-      notificationCount={3}
-      navItems={navItems}
+            navItems={navItems}
     >
       <Routes>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute requiredPermission="dashboard">
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/monitor"
-          element={
-            <ProtectedRoute requiredPermission="monitor">
-              <Monitor />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/alerts"
-          element={
-            <ProtectedRoute requiredPermission="alerts">
-              <Alerts />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/prediction"
-          element={
-            <ProtectedRoute requiredRole={['leader', 'manager', 'director']} requiredPermission="prediction">
-              <Prediction />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/reports"
-          element={
-            <ProtectedRoute requiredRole={['manager', 'director']} requiredPermission="reports">
-              <Reports />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/reports/:id"
-          element={
-            <ProtectedRoute requiredRole={['manager', 'director']} requiredPermission="reports">
-              <ReportDetail />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/permissions"
-          element={
-            <ProtectedRoute requiredRole="director" requiredPermission="permissions">
-              <Permissions />
-            </ProtectedRoute>
-          }
-        />
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/" element={<Navigate to="/workspace" replace />} />
+        <Route path="/workspace" element={<ProtectedRoute><Workspace /></ProtectedRoute>} />
+        <Route path="/reservation/new" element={<ProtectedRoute><NewReservation /></ProtectedRoute>} />
+        <Route path="/reservations" element={<ProtectedRoute><Reservations /></ProtectedRoute>} />
+        <Route path="/instruments" element={<ProtectedRoute><Instruments /></ProtectedRoute>} />
+        <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
+        <Route path="/statistics" element={<ProtectedRoute requiredRole={['admin','manager']}><Statistics /></ProtectedRoute>} />
+        <Route path="*" element={<Navigate to="/workspace" replace />} />
       </Routes>
     </Layout>
   );
@@ -180,22 +97,14 @@ function AppRoutes() {
   const location = useLocation();
 
   useEffect(() => {
-    if (!isAuthenticated && location.pathname !== '/login' && location.pathname !== '/403') {
-    }
+    if (!isAuthenticated && location.pathname !== '/login' && location.pathname !== '/403') {}
   }, [isAuthenticated, location.pathname]);
 
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/403" element={<Forbidden403 />} />
-      <Route
-        path="/*"
-        element={
-          <ProtectedRoute>
-            <AppLayout />
-          </ProtectedRoute>
-        }
-      />
+      <Route path="/*" element={<ProtectedRoute><AppLayout /></ProtectedRoute>} />
     </Routes>
   );
 }

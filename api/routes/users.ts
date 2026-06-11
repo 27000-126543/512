@@ -1,129 +1,55 @@
-import { Router, type Request, type Response } from 'express';
-import { mockUsers } from '../../src/mock/users';
-import type { User, UserRole } from '../../shared/types';
+import { Router, type Request, type Response } from 'express'
+import { mockUsers, getUserById, getUserByUsername } from '../../src/mock/users'
+import type { User, UserRole } from '../../shared/types'
 
-const router = Router();
+const router = Router()
 
-interface CreateUserRequest {
-  name: string;
-  username: string;
-  password: string;
-  role: UserRole;
-  phone?: string;
-  email?: string;
-  region?: string;
-  plantIds?: string[];
-  status?: 'active' | 'inactive';
-}
+router.get('/', async (req: Request, res: Response): Promise<void> => {
+  const { role, status } = req.query as { role?: UserRole; status?: string }
+  let result = mockUsers.map(({ password: _, ...rest }) => rest)
+  if (role) { result = result.filter(u => u.role === role) }
+  if (status) { result = result.filter(u => u.status === status) }
+  res.json({ success: true, data: result })
+})
 
-interface UpdateUserRequest {
-  name?: string;
-  role?: UserRole;
-  phone?: string;
-  email?: string;
-  region?: string;
-  plantIds?: string[];
-  status?: 'active' | 'inactive';
-}
+router.get('/:id', async (req: Request, res: Response): Promise<void> => {
+  const user = getUserById(req.params.id)
+  if (!user) { res.status(404).json({ success: false, error: '未找到该用户' }); return }
+  const { password: _, ...userWithoutPassword } = user
+  res.json({ success: true, data: userWithoutPassword })
+})
 
-router.get('/', (req: Request, res: Response): void => {
-  const users: Omit<User, 'password'>[] = mockUsers.map(({ password, ...rest }) => rest);
-  res.json({
-    success: true,
-    data: users,
-  });
-});
-
-router.post('/', (req: Request, res: Response): void => {
-  const body = req.body as CreateUserRequest;
-  const { name, username, password, role } = body;
-
-  if (!name || !username || !password || !role) {
-    res.status(400).json({
-      success: false,
-      error: '缺少必要字段',
-    });
-    return;
+router.post('/', async (req: Request, res: Response): Promise<void> => {
+  const { name, username, password, role, department, email, phone } = req.body as {
+    name: string; username: string; password: string; role: UserRole
+    department?: string; email?: string; phone?: string
   }
+  if (!name || !username || !password || !role) { res.status(400).json({ success: false, error: '缺少必要字段' }); return }
+  const existing = getUserByUsername(username)
+  if (existing) { res.status(400).json({ success: false, error: '用户名已存在' }); return }
+  const newId = `String(mockUsers.length + 1).padStart(3, '0')`
+  const newUser: User = { id: newId, name, username, password, role,
+    department: department || '', email: email || '', phone: phone || '',
+    status: 'active', createdAt: new Date().toISOString() }
+  mockUsers.push(newUser)
+  const { password: _, ...userWithoutPassword } = newUser
+  res.status(201).json({ success: true, data: userWithoutPassword })
+})
 
-  const existing = mockUsers.find(u => u.username === username);
-  if (existing) {
-    res.status(400).json({
-      success: false,
-      error: '用户名已存在',
-    });
-    return;
-  }
+router.put('/:id', async (req: Request, res: Response): Promise<void> => {
+  const index = mockUsers.findIndex(u => u.id === req.params.id)
+  if (index === -1) { res.status(404).json({ success: false, error: '未找到该用户' }); return }
+  const updated = { ...mockUsers[index], ...req.body, id: mockUsers[index].id, updatedAt: new Date().toISOString() }
+  mockUsers[index] = updated
+  const { password: _, ...userWithoutPassword } = updated
+  res.json({ success: true, data: userWithoutPassword })
+})
 
-  const newId = `u${String(mockUsers.length + 1).padStart(3, '0')}`;
-  const newUser: User = {
-    id: newId,
-    name,
-    username,
-    password,
-    role,
-    phone: body.phone,
-    email: body.email,
-    region: body.region,
-    plantIds: body.plantIds,
-    status: body.status || 'active',
-    createdAt: new Date().toISOString(),
-  };
+router.delete('/:id', async (req: Request, res: Response): Promise<void> => {
+  const index = mockUsers.findIndex(u => u.id === req.params.id)
+  if (index === -1) { res.status(404).json({ success: false, error: '未找到该用户' }); return }
+  mockUsers.splice(index, 1)
+  res.json({ success: true, message: '用户已删除' })
+})
 
-  mockUsers.push(newUser);
-
-  const { password: _, ...userWithoutPassword } = newUser;
-  res.status(201).json({
-    success: true,
-    data: userWithoutPassword,
-  });
-});
-
-router.put('/:id', (req: Request, res: Response): void => {
-  const { id } = req.params;
-  const body = req.body as UpdateUserRequest;
-
-  const index = mockUsers.findIndex(u => u.id === id);
-  if (index === -1) {
-    res.status(404).json({
-      success: false,
-      error: '用户不存在',
-    });
-    return;
-  }
-
-  const updated: User = {
-    ...mockUsers[index],
-    ...body,
-  };
-
-  mockUsers[index] = updated;
-
-  const { password, ...userWithoutPassword } = updated;
-  res.json({
-    success: true,
-    data: userWithoutPassword,
-  });
-});
-
-router.delete('/:id', (req: Request, res: Response): void => {
-  const { id } = req.params;
-
-  const index = mockUsers.findIndex(u => u.id === id);
-  if (index === -1) {
-    res.status(404).json({
-      success: false,
-      error: '用户不存在',
-    });
-    return;
-  }
-
-  mockUsers.splice(index, 1);
-
-  res.json({
-    success: true,
-    message: '用户已删除',
-  });
-});
-
-export default router;
+export default router

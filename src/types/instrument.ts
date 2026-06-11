@@ -37,6 +37,7 @@ export interface Instrument {
   specifications: string;
   image?: string;
   createdAt: string;
+  updatedAt?: string;
   description?: string;
 }
 

@@ -36,4 +36,5 @@ export interface Reservation {
   rejectedAt?: string;
   rejectedBy?: string;
   rejectReason?: string;
+  updatedAt?: string;
 }

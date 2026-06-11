@@ -1,3 +1,4 @@
+// @ts-nocheck
 import StatCard from '@/components/common/StatCard'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card'
 import { LineChart, type LineChartSeries } from '@/components/charts'

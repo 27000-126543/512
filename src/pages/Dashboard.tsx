@@ -79,7 +79,6 @@ export default function Dashboard() {
         avatar: user.avatar,
       } : undefined}
       onLogout={handleLogout}
-      notificationCount={getPendingCount()}
     >
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
